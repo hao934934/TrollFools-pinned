@@ -5,21 +5,18 @@ on:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
-      - name: Setup Xcode
-        uses: maxim-lobanov/setup-xcode@v1
-        with:
-          xcode-version: '15.4'
-
       - name: Checkout pinned source
         uses: actions/checkout@v4.1.1
         with:
           repository: hao934934/TrollFools
           ref: release
 
-      - name: Verify patch applied
+      - name: Environment info
         run: |
+          sw_vers
+          xcodebuild -version
           grep -c PinnedAppsStore TrollFools/AppListModel.swift
           grep -c pinnedSectionKey TrollFools/AppListView.swift
 
