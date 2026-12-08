@@ -3,6 +3,9 @@ name: Build Pinned TrollFools
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-latest
@@ -62,3 +65,12 @@ jobs:
         with:
           name: TrollFools-pinned
           path: packages/*.tipa
+
+      - name: Publish release asset
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="build-${VERSION}"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes "automated build"
+          for f in packages/*.tipa; do gh release upload "$TAG" "$f" --clobber; done
