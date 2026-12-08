@@ -72,5 +72,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="build-${VERSION}"
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes "automated build"
-          for f in packages/*.tipa; do gh release upload "$TAG" "$f" --clobber; done
+          REPO_ARGS="-R hao934934/TrollFools-pinned"
+          gh release view "$TAG" $REPO_ARGS >/dev/null 2>&1 || gh release create "$TAG" $REPO_ARGS --title "$TAG" --notes "automated build"
+          for f in packages/*.tipa; do gh release upload "$TAG" "$f" $REPO_ARGS --clobber; done
