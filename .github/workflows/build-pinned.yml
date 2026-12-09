@@ -19,14 +19,18 @@ jobs:
           repository: hao934934/TrollFools
           ref: release
 
-      - name: Apply pending patch
+      - name: Apply pending source
         run: |
-          if [ -f 280.patch.b64 ]; then
-            python3 -c 'import base64;open("280.patch","wb").write(base64.b64decode(open("280.patch.b64","rb").read()))'
-            if git apply 280.patch; then echo "Applied 280.patch"; else echo "Patch not applied"; fi
-          else
-            echo "No pending patch"
-          fi
+          python3 - <<'PY'
+          import base64, gzip, pathlib
+          src = pathlib.Path("TrollFools/InjectorV3+Inject.swift.b64")
+          if src.exists():
+              out = gzip.decompress(base64.b64decode(src.read_bytes()))
+              pathlib.Path("TrollFools/InjectorV3+Inject.swift").write_bytes(out)
+              print(f"replaced source, {len(out)} bytes")
+          else:
+              print("no pending source")
+          PY
           grep BUILD_NUMBER TrollFools/Version.xcconfig
           grep -c prependWeakLoadCommand TrollFools/InjectorV3+Inject.swift || true
 
