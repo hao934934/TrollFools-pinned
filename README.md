@@ -13,7 +13,7 @@ Expected to work on all iOS versions supported by opa334’s TrollStore (i.e. iO
 
 Builds are produced from [hao934934/TrollFools@release](https://github.com/hao934934/TrollFools/tree/release) and published to [Releases](../../releases) of this repository.
 
-Latest build number: **283** — plug-in path style (`@executable_path/Frameworks` or `@rpath`).
+Latest build number: **284** — advanced injection: choose which Mach-O a plug-in is written into (`Default Strategy` / `ProtobufLite3` / any framework or dylib under `Frameworks/`), plus the plug-in path style switch.
 
 ## Limitations
 
