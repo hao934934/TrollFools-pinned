@@ -13,7 +13,9 @@ Expected to work on all iOS versions supported by opa334’s TrollStore (i.e. iO
 
 Builds are produced from [hao934934/TrollFools@release](https://github.com/hao934934/TrollFools/tree/release) and published to [Releases](../../releases) of this repository.
 
-Latest build number: **284** — advanced injection: choose which Mach-O a plug-in is written into (`Default Strategy` / `ProtobufLite3` / any framework or dylib under `Frameworks/`), plus the plug-in path style switch.
+Latest build number: **284**.
+
+What changed in 284: advanced injection. Each plug-in can be written into the main executable, the ProtobufLite3/ProtobufLite family, or any framework/dylib under `Frameworks/` — the choice is asked once and remembered. The plug-in path style switch (`@executable_path/Frameworks` or `@rpath`) from 283 is still there.
 
 ## Limitations
 
